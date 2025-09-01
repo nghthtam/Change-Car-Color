@@ -1,0 +1,25 @@
+@page "/"
+<PageTitle>Change Car Color</PageTitle>
+<div class="container">
+    <h3>Change Car Color</h3>
+    <div class="row">
+        <div class="col-6">
+            <img src="products/@imgCar" alt="" class="img-fluid">
+        </div>
+
+        <div class="col-6">
+            <button class="btn btn-danger m-2" @onclick='@(() => ChangeColor("red"))'>Red color</button>
+            <button class="btn btn-secondary m-2" @onclick='@(() => ChangeColor("silver"))' >Silver Color</button>
+            <button class="btn btn-dark m-2" @onclick='@(() => ChangeColor("black"))'> Black color</button>
+        </div>
+    </div>
+
+    
+</div>
+
+@code{
+    private string imgCar = "black-car.jpg";
+    private void ChangeColor(string color){
+        imgCar = color + "-car.jpg";
+    }
+}
